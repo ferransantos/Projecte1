@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Settle Up</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Trip Settle Up</h1>
+      <p>Track group spending and instantly see who owes who.</p>
+    </header>
+
+    <section class="card column-card">
+      <h2>1. Add Friends</h2>
+      <form id="member-form" class="inline-form">
+        <input id="member-name" type="text" placeholder="Friend name" maxlength="40" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="member-list" class="pill-list"></ul>
+    </section>
+
+    <section class="card column-card">
+      <h2>2. Add Expense</h2>
+      <form id="expense-form" class="stack-form">
+        <div class="row">
+          <label for="expense-desc">Description</label>
+          <input id="expense-desc" type="text" placeholder="Dinner, taxi, museum..." required>
+        </div>
+        <div class="row">
+          <label for="expense-amount">Amount</label>
+          <input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="row">
+          <label for="expense-payer">Paid by</label>
+          <select id="expense-payer" required></select>
+        </div>
+        <fieldset class="row">
+          <legend>Split between</legend>
+          <div id="split-members" class="checkbox-grid"></div>
+        </fieldset>
+        <button type="submit">Add Expense</button>
+      </form>
+      <p id="form-error" class="error" aria-live="polite"></p>
+
+      <h3 class="subsection-title">Expenses</h3>
+      <ul id="expense-list" class="expense-list"></ul>
+    </section>
+
+    <section class="card column-card">
+      <h2>3. Balances</h2>
+      <ul id="balance-list" class="balance-list"></ul>
+    </section>
+
+    <section class="card highlight column-card">
+      <h2>4. Settle Up</h2>
+      <button id="settle-btn" type="button">Calculate Settlements</button>
+      <ul id="settlement-list" class="settlement-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
